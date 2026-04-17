@@ -11,7 +11,7 @@ from bier.serialization import (
     custom,
     static_length,
 )
-from bier.EndianedBinaryIO import EndianedReaderIOBase, EndianedFileIO, EndianedBytesIO
+from bier.EndianedBinaryIO import EndianedReaderIOBase, EndianedBytesIO
 
 from .. import _crypto
 
@@ -86,7 +86,9 @@ class PackTextureHeaderCollection:
 
     @classmethod
     def from_file(cls, path: Path):
-        with EndianedFileIO(path, "rb") as f:
+        # load entire file before parsing; streaming tiny reads can be very slow on some filesystems
+        data = path.read_bytes()
+        with EndianedBytesIO(data) as f:
             return cls(f)
 
     def get_file_header(self, path: str) -> bytes:

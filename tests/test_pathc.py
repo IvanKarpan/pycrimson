@@ -44,7 +44,9 @@ class TestPackTextureHeaderCollection(unittest.TestCase):
         self.assertEqual(header, b"B" * 0x80)
 
     def test_collision_lookup_accepts_already_normalized_path(self):
-        normalized_path = "/ui/texture/image/worldmap/cd_worldmap_road_sdf_32768x32768_6_8.dds"
+        normalized_path = (
+            "/ui/texture/image/worldmap/cd_worldmap_road_sdf_32768x32768_6_8.dds"
+        )
         collection = self._make_collection(normalized_path)
 
         header = collection.get_file_header(normalized_path)
